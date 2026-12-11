@@ -1,0 +1,6 @@
+{
+  "name": "Lex IA Paraguay",
+  "description": "Plataforma Legaltech para el derecho paraguayo: asistente jurídico Lexia con IA, 12 módulos legales, calculadora Ley 1376/88, vigilancia de expedientes y fuentes oficiales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

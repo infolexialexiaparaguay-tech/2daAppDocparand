@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexIAParaguay · Maqueta premium de aplicación corporativa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C1B31'/%3E%3Cg fill='none' stroke='%23C9A45C' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M16 7v15M10 22h12M16 9l-6 2 6-2 6 2'/%3E%3Cpath d='M10 11l-3 7h6zM22 11l-3 7h6z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#081221; --navy-900:#0C1B31; --navy-800:#122644; --navy-700:#1B3660;
+  --gold:#C9A45C; --gold-2:#E4CB93; --gold-deep:#A9823F;
+  --cream:#EFE9DD; --cream-2:#F7F3EA; --paper:#FCFAF5;
+  --line:#E3DCCB; --line-navy:rgba(228,203,147,.22);
+  --ink:#1B2434; --muted:#5E6572; --muted-light:#A9A294;
+  --sidebar:#161A20; --sidebar-2:#20242C;
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Manrope','Segoe UI', system-ui, -apple-system, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); color:var(--ink); background:var(--navy-950);
+  background-image:
+    radial-gradient(900px 480px at 12% -6%, rgba(201,164,92,.14), transparent 60%),
+    radial-gradient(1100px 560px at 96% 108%, rgba(27,54,96,.55), transparent 62%);
+  min-height:100vh; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none !important}
+
+/* ---------- Escenario / barra de herramientas de la maqueta ---------- */
+.stage{max-width:1340px;margin:0 auto;padding:22px 22px 46px}
+.mock-toolbar{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background:rgba(12,27,49,.72);border:1px solid var(--line-navy);
+  border-radius:16px;padding:12px 18px;margin-bottom:22px;backdrop-filter:blur(8px);
+}
+.mock-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mock-brand .txt b{font-family:var(--serif);font-size:18px;color:#F3EBD9;font-weight:600;letter-spacing:.2px;display:block;line-height:1.2}
+.mock-brand .txt span{font-size:10.5px;letter-spacing:.22em;color:var(--gold-2);text-transform:uppercase}
+.seg{margin-left:auto;display:flex;background:rgba(8,18,33,.6);border:1px solid var(--line-navy);border-radius:12px;padding:4px;gap:4px}
+.seg-btn{
+  border:0;background:transparent;color:#C9C2B2;font-size:13px;font-weight:600;
+  padding:8px 16px;border-radius:9px;display:flex;align-items:center;gap:8px;transition:all .18s ease;
+}
+.seg-btn svg{width:15px;height:15px}
+.seg-btn.active{background:var(--gold);color:#1A1408}
+.seg-btn:not(.active):hover{background:rgba(228,203,147,.1)}
+.chip-demo{font-size:11.5px;color:var(--gold-2);border:1px solid var(--line-navy);border-radius:999px;padding:6px 13px;white-space:nowrap}
+
+/* ---------- Vista A: panel de la aplicación ---------- */
+.app-shell{
+  display:grid;grid-template-columns:270px 1fr;background:var(--cream);
+  border-radius:18px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.45);min-height:820px;
+}
+.sidebar{background:var(--sidebar);color:#C7C2B8;padding:22px 15px 18px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand .mark{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:linear-gradient(145deg,#1B3660,#0C1B31);border:1px solid var(--line-navy);display:grid;place-items:center}
+.brand .txt b{font-family:var(--serif);font-size:18.5px;color:#F4ECDA;font-weight:600;display:block;line-height:1.15}
+.brand .txt span{font-size:9px;letter-spacing:.16em;color:var(--gold-2);text-transform:uppercase}
+.group-label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#7E786B;padding:8px 10px 4px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:9.5px 12px;border-radius:10px;
+  color:#C2BCAF;font-size:13.5px;border-left:2px solid transparent;transition:all .16s ease;text-align:left;background:transparent;border-right:0;border-top:0;border-bottom:0;width:100%;
+}
+.nav-item svg{width:17px;height:17px;flex:0 0 17px;stroke:currentColor}
+.nav-item:hover{background:rgba(255,255,255,.05);color:#E7E0CF}
+.nav-item.active{background:rgba(201,164,92,.13);color:#F0E6D2;border-left-color:var(--gold)}
+.nav-item.active svg{color:var(--gold-2)}
+.side-promo{
+  margin-top:auto;background:linear-gradient(155deg,#142A4E,#0C1B31);border:1px solid var(--line-navy);
+  border-radius:13px;padding:15px 14px;
+}
+.side-promo b{font-family:var(--serif);font-size:15px;color:#F0E6D2;display:block;margin-bottom:6px;font-weight:600}
+.side-promo p{font-size:11.5px;color:#B7B0A0;line-height:1.5}
+.side-promo a{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--gold-2);font-weight:600;letter-spacing:.04em}
+
+.app-main{padding:24px 28px 30px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.crumb{font-size:12.5px;color:var(--muted)}
+.crumb b{color:var(--ink);font-weight:600}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:8px 13px;color:var(--muted);font-size:12.5px}
+.search svg{width:15px;height:15px}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--muted)}
+.icon-btn svg{width:16px;height:16px}
+.profile{display:flex;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 14px 6px 7px}
+.avatar{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--gold-deep),var(--gold));color:#1A1408;display:grid;place-items:center;font-weight:800;font-size:13px}
+.profile .txt b{display:block;font-size:12.5px;color:var(--ink);line-height:1.25}
+.profile .txt span{font-size:11px;color:var(--muted)}
+
+.hero-banner{
+  position:relative;border-radius:16px;overflow:hidden;min-height:218px;display:flex;align-items:flex-end;
+  box-shadow:0 14px 34px rgba(12,27,49,.22);
+}
+.hero-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% center}
+.hero-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,33,.38),transparent 32%);z-index:1}
+.hero-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,18,33,.88) 0%,rgba(12,27,49,.62) 46%,rgba(12,27,49,.18) 100%);z-index:1}
+.hero-inner{position:relative;z-index:2;padding:26px 28px;width:100%}
+.hero-inner .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
+.hero-inner h1{font-family:var(--serif);color:#F6EFDD;font-size:29px;font-weight:600;line-height:1.15;margin-bottom:16px;max-width:520px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:11px;padding:11px 19px;font-size:13.5px;font-weight:700;border:1px solid transparent;transition:all .18s ease}
+.btn svg{width:15px;height:15px}
+.btn-gold{background:linear-gradient(145deg,var(--gold-2),var(--gold));color:#1A1408}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#F0E6D2;border-color:rgba(240,230,210,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0 8px}
+.stat-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px 18px;position:relative}
+.stat-card .label{font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.stat-card .num{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--ink);line-height:1}
+.stat-card .sub{font-size:11.5px;color:var(--muted-light);margin-top:8px}
+.stat-card .ico{position:absolute;top:15px;right:15px;width:30px;height:30px;border-radius:9px;background:#F1E9D8;display:grid;place-items:center;color:var(--gold-deep)}
+.stat-card .ico svg{width:15px;height:15px}
+
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:30px 0 16px}
+.section-head h2{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--ink)}
+.section-head a{font-size:12.5px;color:var(--gold-deep);font-weight:600}
+/* ---------- Rejilla de herramientas del panel ---------- */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tool-tile{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;gap:14px;transition:all .18s ease;text-align:left;width:100%;font:inherit;color:inherit}
+.tool-tile:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 26px rgba(12,27,49,.1)}
+.tool-tile .ico{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#F1E9D8;color:var(--gold-deep);display:grid;place-items:center}
+.tool-tile .ico svg{width:20px;height:20px}
+.tool-tile b{display:block;font-size:14.5px;margin-bottom:5px}
+.tool-tile p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ---------- Entorno institucional (tarjetas de foto) ---------- */
+.entorno-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.env-card{position:relative;border-radius:15px;overflow:hidden;height:205px;border:1px solid var(--line)}
+.env-card img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.env-card:hover img{transform:scale(1.045)}
+.env-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,18,33,.86) 100%)}
+.env-cap{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;color:#F4EDDC}
+.env-cap b{font-family:var(--serif);font-size:18px;font-weight:600;display:block}
+.env-cap span{font-size:12px;color:rgba(244,237,220,.82)}
+
+/* ---------- Identidad corporativa ---------- */
+.identidad{margin-top:34px}
+.eyebrow-row{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px}
+.identidad h2{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.2;margin-bottom:18px;max-width:640px}
+.feature-large{position:relative;border-radius:16px;overflow:hidden;height:300px;margin-bottom:16px;border:1px solid var(--line)}
+.feature-large img{width:100%;height:100%;object-fit:cover}
+.feature-large::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,18,33,.85),rgba(8,18,33,.25) 55%,transparent),linear-gradient(0deg,rgba(8,18,33,.6),transparent 45%)}
+.feature-cap{position:absolute;z-index:2;left:26px;bottom:22px;color:#F4EDDC}
+.feature-cap .k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);margin-bottom:6px}
+.feature-cap b{font-family:var(--serif);font-size:22px;font-weight:600;display:block}
+.feature-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini-card{position:relative;border-radius:15px;overflow:hidden;height:210px;border:1px solid var(--line)}
+.mini-card img{width:100%;height:100%;object-fit:cover}
+.mini-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,18,33,.85) 100%)}
+.app-note{margin-top:22px;padding:16px 18px;background:var(--cream-2);border:1px dashed var(--line);border-radius:13px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.app-note b{color:var(--ink)}
+.note-link{color:var(--gold-deep);text-decoration:underline}
+.app-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted-light)}
+
+/* ---------- Vista B: sitio institucional (referencia 2) ---------- */
+.web-nav{position:sticky;top:14px;z-index:30;display:flex;align-items:center;gap:18px;background:rgba(12,27,49,.88);backdrop-filter:blur(10px);border:1px solid var(--line-navy);border-radius:15px;padding:11px 20px;margin-bottom:24px}
+.web-nav .brand{border:0;padding:0}
+.web-nav .brand .txt b{font-size:17px}
+.web-links{margin-left:auto;display:flex;gap:22px;align-items:center}
+.web-links a{font-size:13px;color:#D8D2C2}
+.web-links a:hover{color:var(--gold-2)}
+.web-links .btn{padding:9px 16px;font-size:12.5px}
+.browser-chrome{display:flex;align-items:center;gap:12px;background:rgba(8,18,33,.7);border:1px solid var(--line-navy);border-bottom:0;border-radius:15px 15px 0 0;padding:11px 18px}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#E06B5E}.dots i:nth-child(2){background:#E4B85C}.dots i:nth-child(3){background:#6FB98F}
+.url-pill{flex:1;max-width:430px;margin:0 auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#C9C2B2;font-size:12px;padding:6px 14px;text-align:center}
+.browser-chrome + .ws{border-top:0}
+
+.ws{position:relative;overflow:hidden;color:#F2ECDD;margin-bottom:24px;border:1px solid var(--line-navy)}
+.ws-bg{position:absolute;inset:0}
+.ws-bg img{width:100%;height:100%;object-fit:cover}
+.ws.full .ws-bg img{object-position:22% center}
+.ws-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,18,33,.93) 0%,rgba(10,22,40,.78) 48%,rgba(12,27,49,.42) 100%)}
+.ws.split .ws-bg::after{background:linear-gradient(100deg,rgba(8,18,33,.94) 0%,rgba(10,22,40,.74) 55%,rgba(12,27,49,.30) 100%)}
+.ws-inner{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:66px 58px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:520px}
+.ws.full .ws-inner{grid-template-columns:1fr}
+.eyebrow-gold{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);margin-bottom:14px}
+.ws h2{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.18;margin-bottom:16px;color:#F6EFDD}
+.ws p.lead{font-size:14.5px;color:#D4CCBA;max-width:52ch;margin-bottom:22px}
+.ws-cta{display:flex;gap:13px;flex-wrap:wrap}
+.web-stats{display:flex;gap:34px;margin-top:30px;flex-wrap:wrap}
+.web-stats .st b{font-family:var(--serif);font-size:28px;color:var(--gold-2);display:block;line-height:1.1}
+.web-stats .st span{font-size:12px;color:#C3BCA9}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.svc{background:rgba(252,250,245,.07);border:1px solid rgba(228,203,147,.22);backdrop-filter:blur(4px);border-radius:13px;padding:16px}
+.svc .ico{width:34px;height:34px;border-radius:10px;background:rgba(201,164,92,.18);color:var(--gold-2);display:grid;place-items:center;margin-bottom:11px}
+.svc .ico svg{width:17px;height:17px}
+.svc b{font-size:13px;color:#F0E9D8;display:block;line-height:1.35}
+
+.clients-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.client{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 10px;text-align:center;color:rgba(240,233,216,.62)}
+.client b{font-family:var(--serif);font-size:15px;display:block;letter-spacing:.03em;color:rgba(240,233,216,.88)}
+.client span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(228,203,147,.72)}
+
+.contact-list{display:flex;flex-direction:column;gap:15px;margin-top:8px}
+.c-row{display:flex;gap:14px;align-items:center}
+.c-row .ico{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:rgba(201,164,92,.16);color:var(--gold-2);display:grid;place-items:center}
+.c-row .ico svg{width:17px;height:17px}
+.c-row b{display:block;font-size:13px;color:#F0E9D8}
+.c-row span{font-size:12.5px;color:#C6BFAE}
+
+.web-foot{background:linear-gradient(160deg,#0C1B31,#081221);border:1px solid var(--line-navy);border-radius:16px;padding:38px 40px 22px;text-align:center}
+.web-foot .slogan{font-family:var(--serif);font-size:27px;color:#EDE4CF;font-weight:600;letter-spacing:.02em}
+.socials{display:flex;justify-content:center;gap:14px;margin:20px 0 26px}
+.socials a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-navy);display:grid;place-items:center;color:var(--gold-2)}
+.socials a svg{width:16px;height:16px}
+.web-foot .bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(228,203,147,.14);padding-top:16px;font-size:12px;color:#98917F}
+
+/* ---------- Movimiento y responsive ---------- */
+.reveal{transition:opacity .55s ease,transform .55s ease}
+body.js .reveal{opacity:0;transform:translateY(16px)}
+body.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){body.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:1080px){
+  .app-shell{grid-template-columns:1fr}
+  .sidebar{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  .brand{width:100%}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav-item{width:auto}
+  .group-label{width:100%}
+  .side-promo{margin:12px 0 0;flex:1;min-width:220px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  .entorno-grid{grid-template-columns:1fr}
+  .feature-duo{grid-template-columns:1fr}
+  .ws-inner{grid-template-columns:1fr;padding:44px 30px;min-height:0}
+  .clients-row{grid-template-columns:repeat(3,1fr)}
+  .web-links a:not(.btn){display:none}
+}
+@media (max-width:620px){
+  .stats-grid,.tools-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .clients-row{grid-template-columns:repeat(2,1fr)}
+  .ws h2{font-size:29px}
+  .app-main{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="mock-toolbar">
+    <div class="mock-brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#C9A45C" stroke-width="1.7" stroke-linecap="round"><path d="M16 7v15M10 22h12M16 9l-6 2 6-2 6 2"/><path d="M10 11l-3 7h6zM22 11l-3 7h6z"/></svg>
+      <div class="txt"><b>LexIAParaguay</b><span>Maqueta corporativa premium</span></div>
+    </div>
+    <div class="seg" role="tablist" aria-label="Cambiar vista de la maqueta">
+      <button class="seg-btn active" data-view="app" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
+        Panel de la aplicación
+      </button>
+      <button class="seg-btn" data-view="web" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        Sitio institucional
+      </button>
+    </div>
+    <span class="chip-demo">Datos de demostración · sin personas en fotografías</span>
+  </header>
+
+  <main>
+  <!-- ==================== VISTA A: PANEL DE LA APLICACIÓN (referencia 1) ==================== -->
+  <section id="view-app" class="view" aria-label="Panel de trabajo de la aplicación">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="#E4CB93" stroke-width="1.8" stroke-linecap="round"><path d="M16 7v15M10 22h12M16 9l-6 2 6-2 6 2"/><path d="M10 11l-3 7h6zM22 11l-3 7h6z"/></svg>
+          </div>
+          <div class="txt"><b>LexIAParaguay</b><span>Estudio jurídico corporativo</span></div>
+        </div>
+        <div>
+          <div class="group-label">Plataforma</div>
+          <nav class="nav">
+            <button class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M5 10v9h14v-9"/></svg>Principal</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="5" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat Ley Py</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h5"/></svg>Visor de Expedientes</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7-3-3-7 7-1 4zM15 6l3 3"/></svg>Redactor Judicial</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Leyes &amp; Jurisprudencia</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Portales oficiales</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Plazos procesales</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Analítica &amp; Reportes</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Notas jurídicas</button>
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.3 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2l.3 2.6h4l.3-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Administración</button>
+          </nav>
+        </div>
+        <div>
+          <div class="group-label">Seguridad</div>
+          <nav class="nav">
+            <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Bóveda de seguridad</button>
+          </nav>
+        </div>
+        <div class="side-promo">
+          <b>LexIA Paraguay</b>
+          <p>Asistencia jurídica inteligente para el ordenamiento de la República del Paraguay.</p>
+          <a href="https://www.lexiapy.com">www.lexiapy.com</a>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <div class="topbar">
+          <div class="crumb"><b>LexIAParaguay</b> / Principal</div>
+          <div class="topbar-right">
+            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Buscar norma, expediente…</div>
+            <button class="icon-btn" aria-label="Notificaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20a2 2 0 0 0 4 0"/></svg></button>
+            <button class="icon-btn" aria-label="Ayuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"/></svg></button>
+            <div class="profile">
+              <div class="avatar">LP</div>
+              <div class="txt"><b>Profesional jurídico</b><span>Perfil de demostración</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-banner">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S4n6bh5XzoFd0Dx3qpklpGoUgKb" alt="Sede corporativa de LexIAParaguay al atardecer">
+          <div class="hero-inner">
+            <div class="eyebrow">Asistente jurídico inteligente · Paraguay</div>
+            <h1>Panel del despacho: expedientes, plazos y normativa en un solo entorno</h1>
+            <div class="hero-actions">
+              <button class="btn btn-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Explorar plataforma</button>
+              <button class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.7 5.1L19 9.8l-5.3 1.7L12 16.5l-1.7-5L5 9.8l5.3-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Iniciar consulta IA</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="label">Expedientes registrados</div>
+            <div class="num">5</div>
+            <div class="sub">Gestión del despacho</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/></svg></div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Firmas pendientes</div>
+            <div class="num">4</div>
+            <div class="sub">Control procesal</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7-3-3-7 7-1 4zM15 6l3 3"/></svg></div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Consultas jurídicas</div>
+            <div class="num">128</div>
+            <div class="sub">Asistente legal</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Normas disponibles</div>
+            <div class="num">15</div>
+            <div class="sub">Catálogo paraguayo</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+          </div>
+        </div>
+        <div class="section-head reveal"><h2>Accesos de trabajo</h2><a href="#">Herramientas principales →</a></div>
+        <div class="tools-grid">
+          <button class="tool-tile reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+            <span><b>Chat Ley Py</b><p>Asistente jurídico multi-turno, consultas orientativas y análisis de normativa.</p></span>
+          </button>
+          <button class="tool-tile reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h5"/></svg></span>
+            <span><b>Visor de Expedientes</b><p>Carpetas, juzgados, partes, entero procesal y control documental.</p></span>
+          </button>
+          <button class="tool-tile reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7-3-3-7 7-1 4zM15 6l3 3"/></svg></span>
+            <span><b>Redactor Judicial</b><p>Plantillas y editor de escritos con estructura jurídica editable.</p></span>
+          </button>
+          <button class="tool-tile reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span>
+            <span><b>Leyes &amp; Jurisprudencia</b><p>Buscador por cuerpo normativo, artículo, tema y jurisprudencia.</p></span>
+          </button>
+          <button class="tool-tile reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></span>
+            <span><b>Plazos procesales</b><p>Agenda de términos judiciales y alertas de vencimientos.</p></span>
+          </button>
+          <button class="tool-tile reveal">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+            <span><b>Analítica &amp; Reportes</b><p>Métricas del despacho, distribución de causas y exportación.</p></span>
+          </button>
+        </div>
+
+        <div class="section-head reveal"><h2>Entorno institucional</h2></div>
+        <div class="entorno-grid">
+          <div class="env-card reveal">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DdgwbIqlkohBBYxuhKqlLOLZgqZ" alt="Despacho ejecutivo de la firma">
+            <div class="env-cap"><b>Espacios ejecutivos</b><span>Una atmósfera de trabajo profesional y organizada.</span></div>
+          </div>
+          <div class="env-card reveal">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTd4bzQgooAvchxcBJUlpR34gwc" alt="Sala de juntas para estrategia legal">
+            <div class="env-cap"><b>Estrategia legal</b><span>Herramientas para decisiones jurídicas informadas.</span></div>
+          </div>
+          <div class="env-card reveal">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JBGybYJM1oeoeFxjVxlleic8gdb" alt="Distrito corporativo urbano">
+            <div class="env-cap"><b>Empresas y clientes</b><span>Soluciones jurídicas para organizaciones.</span></div>
+          </div>
+        </div>
+
+        <div class="identidad">
+          <div class="eyebrow-row reveal">Identidad corporativa</div>
+          <h2 class="reveal">Un entorno jurídico a la altura de tus desafíos</h2>
+          <div class="feature-large reveal">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R5KZb75qao495Ox5GTLlqmzpgec" alt="Recepción institucional de LexIAParaguay">
+            <div class="feature-cap">
+              <div class="k">Sede institucional</div>
+              <b>Recepción y cara visible de LexIAParaguay</b>
+            </div>
+          </div>
+          <div class="feature-duo">
+            <div class="mini-card reveal">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CfV5bHKK8osujoxioF2lLlNlgNf" alt="Biblioteca jurídica de la firma">
+              <div class="env-cap"><b>Biblioteca jurídica y espacio de consulta</b><span>Archivo, doctrina y silencio de estudio.</span></div>
+            </div>
+            <div class="mini-card reveal">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTd4bzQgooAvchxcBJUlpR34gwc" alt="Sala de juntas ejecutiva con vista urbana" style="object-position:center bottom">
+              <div class="env-cap"><b>Sala de juntas ejecutiva con vista urbana</b><span>Dirección y reuniones de máximo nivel.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-note reveal">
+          <b>Dirección visual:</b> el conjunto principal de la identidad está compuesto dentro de este HTML. Banco fotográfico sugerido para ampliar la plantilla:
+          <span class="note-link">arquitectura corporativa en atardecer</span> · <span class="note-link">espacios de estudio jurídico</span> · <span class="note-link">salas de reunión con luz natural</span>.
+          Todas las fotografías de esta maqueta se muestran sin personas; los datos numéricos y de contacto son de demostración.
+        </div>
+        <div class="app-foot">
+          <span>© 2026 LexIAParaguay · Estudio Jurídico Corporativo</span>
+          <span>Asistencia jurídica orientativa · www.lexiapy.com · Maqueta de demostración</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== VISTA B: SITIO INSTITUCIONAL (referencia 2) ==================== -->
+  <section id="view-web" class="view hidden" aria-label="Sitio web institucional">
+    <nav class="web-nav">
+      <div class="brand">
+        <div class="mark">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="#E4CB93" stroke-width="1.8" stroke-linecap="round"><path d="M16 7v15M10 22h12M16 9l-6 2 6-2 6 2"/><path d="M10 11l-3 7h6zM22 11l-3 7h6z"/></svg>
+        </div>
+        <div class="txt"><b>LexIAParaguay</b><span>Estudio jurídico corporativo</span></div>
+      </div>
+      <div class="web-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#instalaciones">Instalaciones</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-gold" href="#contacto">Consulta jurídica →</a>
+      </div>
+    </nav>
+
+    <div class="browser-chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url-pill">https://www.lexiapy.com</div>
+      <div style="width:60px"></div>
+    </div>
+
+    <!-- 1 · Hero -->
+    <section class="ws full" id="inicio">
+      <div class="ws-bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S4n6bh5XzoFd0Dx3qpklpGoUgKb" alt="Sede corporativa al atardecer"></div>
+      <div class="ws-inner">
+        <div class="reveal">
+          <div class="eyebrow-gold">Estudio Jurídico Corporativo</div>
+          <h2>LexIAParaguay</h2>
+          <p class="lead" style="font-family:var(--serif);font-style:italic;font-size:19px;color:#E9DFC8;margin-bottom:12px">Excelencia legal, compromiso empresarial.</p>
+          <p class="lead">Asesoría jurídica de primer nivel para empresas, con soluciones estratégicas y visión de futuro en el entorno paraguayo.</p>
+          <div class="ws-cta"><button class="btn btn-gold">Conozca más →</button></div>
+          <div class="web-stats">
+            <div class="st"><b>+15</b><span>Años de experiencia</span></div>
+            <div class="st"><b>+200</b><span>Clientes atendidos</span></div>
+            <div class="st"><b>100%</b><span>Compromiso</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Visión / Dashboard -->
+    <section class="ws split" id="dashboard">
+      <div class="ws-bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R5KZb75qao495Ox5GTLlqmzpgec" alt="Recepción del estudio"></div>
+      <div class="ws-inner">
+        <div class="reveal">
+          <div class="eyebrow-gold">Dashboard</div>
+          <h2>Nuestra visión, tu confianza</h2>
+          <p class="lead">En LexIAParaguay combinamos experiencia, innovación y compromiso para brindar soluciones legales efectivas en un entorno empresarial en constante evolución.</p>
+          <div class="ws-cta"><button class="btn btn-gold">Conozca nuestro estudio →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Servicios legales -->
+    <section class="ws split" id="servicios">
+      <div class="ws-bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fh7YbbATTonwC2x8QNBl5Auhg7e" alt="Estatua de la justicia en el vestíbulo"></div>
+      <div class="ws-inner">
+        <div class="reveal">
+          <div class="eyebrow-gold">Servicios legales</div>
+          <h2>Soluciones jurídicas para un mundo empresarial</h2>
+          <p class="lead">Brindamos asesoramiento especializado en diversas áreas del derecho corporativo y empresarial.</p>
+          <div class="ws-cta"><button class="btn btn-gold">Conozca nuestros servicios →</button></div>
+        </div>
+        <div class="services-grid reveal">
+          <div class="svc">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2 21h20M9 7h2M9 11h2M9 15h2"/></svg></div>
+            <b>Derecho Corporativo</b>
+          </div>
+          <div class="svc">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+            <b>Derecho Comercial y Contractual</b>
+          </div>
+          <div class="svc">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M12 5v14"/></svg></div>
+            <b>Fusiones y Adquisiciones</b>
+          </div>
+          <div class="svc">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+            <b>Derecho Tributario y Fiscal</b>
+          </div>
+          <div class="svc">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v16M7 20h10M12 6l-5 2 5-2 5 2M7 8L4 15h6zM17 8l-3 7h6z"/></svg></div>
+            <b>Litigios y Arbitraje</b>
+          </div>
+          <div class="svc">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <b>Asesoría en Cumplimiento</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Instalaciones (reemplaza la sección de equipo con personas) -->
+    <section class="ws split" id="instalaciones">
+      <div class="ws-bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTd4bzQgooAvchxcBJUlpR34gwc" alt="Sala de juntas ejecutiva"></div>
+      <div class="ws-inner">
+        <div class="reveal">
+          <div class="eyebrow-gold">Instalaciones</div>
+          <h2>Espacios de excelencia para cada decisión</h2>
+          <p class="lead">Despachos, biblioteca jurídica y salas de reunión pensadas para el trabajo concentrado y la negociación de alto nivel, con luz natural y vistas urbanas.</p>
+          <div class="ws-cta"><button class="btn btn-gold">Conozca nuestras instalaciones →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Clientes y empresas -->
+    <section class="ws split" id="clientes">
+      <div class="ws-bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JBGybYJM1oeoeFxjVxlleic8gdb" alt="Distrito financiero urbano al atardecer"></div>
+      <div class="ws-inner">
+        <div class="reveal">
+          <div class="eyebrow-gold">Clientes y empresas</div>
+          <h2>Grandes empresas confían en nosotros</h2>
+          <p class="lead">Acompañamos el crecimiento de empresas líderes en Paraguay y la región, construyendo relaciones de largo plazo basadas en la confianza.</p>
+          <div class="ws-cta"><button class="btn btn-gold">Nuestros clientes →</button></div>
+          <div class="clients-row reveal">
+            <div class="client"><b>Grupo Mercosur</b><span>Industria</span></div>
+            <div class="client"><b>Financiera Sur</b><span>Finanzas</span></div>
+            <div class="client"><b>Energía Central</b><span>Energía</span></div>
+            <div class="client"><b>Construpar</b><span>Construcción</span></div>
+            <div class="client"><b>Litoral Trade</b><span>Comercio exterior</span></div>
+            <div class="client"><b>Servicios del Este</b><span>Logística</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Contacto -->
+    <section class="ws split" id="contacto">
+      <div class="ws-bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CfV5bHKK8osujoxioF2lLlNlgNf" alt="Biblioteca jurídica del estudio"></div>
+      <div class="ws-inner">
+        <div class="reveal">
+          <div class="eyebrow-gold">Contacto</div>
+          <h2>Estamos para asesorarte</h2>
+          <p class="lead">Contáctenos y descubra cómo podemos ayudarle a alcanzar sus objetivos.</p>
+          <div class="contact-list">
+            <div class="c-row">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+              <span><b>Teléfono</b><span>+595 21 123 4567 · línea de demostración</span></span>
+            </div>
+            <div class="c-row">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <span><b>Correo electrónico</b><span>info@lexiapy.com</span></span>
+            </div>
+            <div class="c-row">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <span><b>Oficina</b><span>Av. Aviadores del Chaco 2050, Asunción, Paraguay</span></span>
+            </div>
+          </div>
+          <div class="ws-cta" style="margin-top:22px"><button class="btn btn-gold">Envíenos un mensaje →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="web-foot">
+      <div class="slogan">Compromiso. Estrategia. Resultados.</div>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+      <div class="bottom">
+        <span>© 2026 LexIAParaguay · Estudio Jurídico Corporativo · Datos de demostración</span>
+        <span>www.lexiapy.com</span>
+      </div>
+    </footer>
+  </section>
+  </main>
+</div>
+<script>
+(function(){
+  document.body.classList.add('js');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  var views = { app: document.getElementById('view-app'), web: document.getElementById('view-web') };
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:.1 }) : null;
+
+  function observeReveals(){
+    if(!io){
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    document.querySelectorAll('.view:not(.hidden) .reveal:not(.in)').forEach(function(el){ io.observe(el); });
+  }
+  setTimeout(function(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ el.classList.add('in'); });
+  }, 400);
+  function show(name, instant){
+    buttons.forEach(function(b){
+      var on = b.dataset.view === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle('hidden', k !== name); });
+    try { history.replaceState(null, '', '#' + name); } catch(e){}
+    observeReveals();
+    if(!instant){ window.scrollTo({ top:0, behavior:'smooth' }); }
+    else { window.scrollTo(0,0); }
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.view, false); });
+  });
+  document.querySelectorAll('.web-links a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){ show('web', true); });
+  });
+  var initial = (location.hash.replace('#','') === 'web') ? 'web' : 'app';
+  show(initial, true);
+})();
+</script>
+</body>
+</html>

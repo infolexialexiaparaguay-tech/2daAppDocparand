@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lex IA Paraguay</string>
+    <string name="brand_domain">www.lexiapy.com</string>
+    <string name="brand_subtitle">Ecosistema Jurídico Paraguayo</string>
+    <string name="sign_in_google">Iniciar sesión con Google</string>
+    <string name="sign_out">Cerrar sesión</string>
+</resources>

@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil y preferencias del abogado o litigante autenticado con Google",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID de Firebase Auth del propietario" },
+        "displayName": { "type": "string", "description": "Nombre visible del profesional" },
+        "email": { "type": "string", "description": "Correo electrónico verificado" },
+        "role": { "type": "string", "enum": ["ABOGADO", "LITIGANTE", "ESTUDIO"] },
+        "planTier": { "type": "string", "enum": ["FREE", "HONORARIOS_PRO", "JURISPRUDENCIA", "MIEMBRO_FUNDADOR"] },
+        "biometricEnabled": { "type": "boolean" },
+        "alertsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Debe enviarse con FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Debe enviarse con FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "role", "planTier", "biometricEnabled", "alertsEnabled", "createdAt", "updatedAt"]
+    },
+    "LegalCase": {
+      "title": "LegalCase",
+      "description": "Expediente judicial monitoreado en LEX IA Vigilancia y Gestión",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "caratula": { "type": "string" },
+        "numeroExpediente": { "type": "string" },
+        "juzgado": { "type": "string" },
+        "categoria": { "type": "string", "enum": ["CIVIL", "LABORAL", "EJECUTIVO", "CONSTITUCIONAL", "PENAL"] },
+        "estado": { "type": "string", "enum": ["ACTIVO", "EN_TRAMITE", "SENTENCIA", "ARCHIVADO"] },
+        "montoGs": { "type": "integer" },
+        "ultimaActuacion": { "type": "string" },
+        "proximoVencimiento": { "type": "string" },
+        "vigilanciaActiva": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "caratula", "numeroExpediente", "juzgado", "categoria", "estado", "montoGs", "vigilanciaActiva", "createdAt", "updatedAt"]
+    },
+    "SavedCalculation": {
+      "title": "SavedCalculation",
+      "description": "Cálculo guardado de honorarios (Ley 1376/88) o liquidación laboral (Ley 213/93)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tipo": { "type": "string", "enum": ["HONORARIOS", "LABORAL"] },
+        "titulo": { "type": "string" },
+        "montoBase": { "type": "integer" },
+        "resultadoMin": { "type": "integer" },
+        "resultadoMax": { "type": "integer" },
+        "detalle": { "type": "string" },
+        "fundamentoLegal": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tipo", "titulo", "montoBase", "resultadoMin", "resultadoMax", "detalle", "fundamentoLegal", "createdAt", "updatedAt"]
+    },
+    "LegalAlert": {
+      "title": "LegalAlert",
+      "description": "Notificación normativa o de movimiento procesal (BACN / CSJ / PJ)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titulo": { "type": "string" },
+        "resumen": { "type": "string" },
+        "fuenteNombre": { "type": "string" },
+        "fuenteUrl": { "type": "string" },
+        "categoria": { "type": "string", "enum": ["LEGISLACION", "JURISPRUDENCIA", "EXPEDIENTE", "PLAZO"] },
+        "leida": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "titulo", "resumen", "fuenteNombre", "fuenteUrl", "categoria", "leida", "createdAt", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Historial sincronizado de consultas jurídicas con Chat Lexia",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "MODEL"] },
+        "texto": { "type": "string" },
+        "modo": { "type": "string", "enum": ["ESTANDAR", "PROFUNDO", "RAPIDO", "BUSQUEDA"] },
+        "fuentes": { "type": "string", "description": "Lista acotada de URLs oficiales (máx 10)" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "texto", "modo", "fuentes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil y configuración privada del usuario autenticado"
+    },
+    "/users/{userId}/expedientes/{expedienteId}": {
+      "schema": { "$ref": "#/entities/LegalCase" },
+      "description": "Expedientes judiciales del profesional o estudio"
+    },
+    "/users/{userId}/calculos/{calculoId}": {
+      "schema": { "$ref": "#/entities/SavedCalculation" },
+      "description": "Historial de cálculos de honorarios y liquidaciones"
+    },
+    "/users/{userId}/alertas/{alertaId}": {
+      "schema": { "$ref": "#/entities/LegalAlert" },
+      "description": "Alertas legales y recordatorios de plazos procesales"
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Hilo persistente de conversación jurídica con Lexia"
+    }
+  }
+}

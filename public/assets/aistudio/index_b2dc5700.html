@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEX IA PARAGUAY — www.lexiapy.com | Asistente Jurídico Paraguayo</title>
+  <meta name="description" content="LEX IA PARAGUAY (www.lexiapy.com): ecosistema legal para Paraguay. Chat Lexia, calculadora de honorarios Ley 1376/88, jurisprudencia CSJ, vigilancia de expedientes y 12 módulos. Fuentes oficiales BACN, CSJ y Poder Judicial." />
+  <meta name="theme-color" content="#0B3D5C" />
+  <link rel="icon" href="/assets/lex_ia_mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0B3D5C;
+      --paper: #F6F3EC;
+      --accent: #0F766E;
+      --accent-light: #14B8A6;
+      --muted: #5A6A7A;
+      --line: #D6D0C4;
+      --white: #FFFFFF;
+      --surface: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Public Sans', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    h1, h2, h3, .font-display { font-family: 'Fraunces', Georgia, serif; font-weight: 700; }
+    a { color: var(--accent); }
+
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 61, 92, 0.97);
+      backdrop-filter: blur(12px);
+      color: white;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: white; }
+    .logo img {
+      width: 46px; height: 46px; border-radius: 50%;
+      object-fit: cover; background: white;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.25);
+    }
+    .logo-text strong { display: block; font-family: 'Fraunces', serif; font-size: 1.1rem; }
+    .logo-text span { font-size: 0.68rem; opacity: 0.75; letter-spacing: 0.03em; }
+    .nav { display: flex; gap: 0.2rem; align-items: center; flex-wrap: wrap; }
+    .nav a, .nav button {
+      color: rgba(255,255,255,0.9); text-decoration: none;
+      font-size: 0.82rem; font-weight: 600;
+      padding: 0.4rem 0.75rem; border-radius: 999px;
+      border: none; background: transparent; cursor: pointer;
+    }
+    .nav a:hover, .nav button:hover { background: rgba(255,255,255,0.12); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.65rem 1.2rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer;
+      text-decoration: none; transition: transform 0.15s, filter 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.35); }
+    .btn-ink { background: var(--ink); color: white; }
+    .mobile-toggle {
+      display: none; background: none; border: 1px solid rgba(255,255,255,0.3);
+      color: white; padding: 0.4rem 0.6rem; border-radius: 8px; cursor: pointer;
+    }
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .nav.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 100%; left: 0; right: 0; background: var(--ink);
+        padding: 1rem; gap: 0.4rem;
+      }
+      .mobile-toggle { display: block; }
+    }
+
+    .hero {
+      position: relative; min-height: 72vh;
+      display: flex; align-items: center; overflow: hidden; color: white;
+    }
+    .hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(135deg, rgba(11,61,92,0.9) 0%, rgba(11,61,92,0.6) 55%, rgba(15,118,110,0.5) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1280px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      line-height: 1.05; letter-spacing: -0.03em;
+      max-width: 18ch; margin-bottom: 1.1rem;
+    }
+    .hero h1 span { color: var(--accent-light); }
+    .hero-lead { font-size: 1.1rem; opacity: 0.92; max-width: 34rem; margin-bottom: 1.75rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 2rem; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem; max-width: 36rem;
+    }
+    @media (max-width: 600px) { .hero-stats { grid-template-columns: 1fr 1fr; } }
+    .stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px; padding: 0.85rem; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.4rem; font-family: 'Fraunces', serif; }
+    .stat span { font-size: 0.7rem; opacity: 0.85; }
+
+    .section { max-width: 1280px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+    .section-header { text-align: center; margin-bottom: 2.25rem; }
+    .section-header .kicker {
+      color: var(--accent); font-weight: 700; font-size: 0.82rem;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .section-header h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin-bottom: 0.6rem; }
+    .section-header p { color: var(--muted); max-width: 42rem; margin: 0 auto; }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.1rem;
+    }
+    .module-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 1.3rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .module-card:hover { box-shadow: 0 12px 28px rgba(11,61,92,0.1); transform: translateY(-2px); }
+    .module-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: var(--ink); color: white;
+      display: grid; place-items: center; font-size: 1.15rem; margin-bottom: 0.85rem;
+    }
+    .module-card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .module-card .code { font-size: 0.72rem; color: var(--accent); font-weight: 700; margin-bottom: 0.35rem; }
+    .module-card p { font-size: 0.88rem; color: var(--muted); flex: 1; margin-bottom: 0.85rem; }
+    .module-card .legal {
+      font-size: 0.75rem; color: var(--ink); opacity: 0.85;
+      border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: auto;
+    }
+
+    .protocol {
+      background: var(--ink); color: white; border-radius: 22px;
+      padding: 2.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem;
+    }
+    @media (max-width: 800px) { .protocol { grid-template-columns: 1fr; } }
+    .protocol h3 { font-size: 1.35rem; margin-bottom: 0.9rem; }
+    .protocol ul { list-style: none; }
+    .protocol li {
+      display: flex; gap: 0.55rem; margin-bottom: 0.55rem;
+      font-size: 0.92rem; opacity: 0.95;
+    }
+    .protocol li::before { content: "✓"; color: var(--accent-light); font-weight: 700; }
+
+    /* CHAT LEXIA — sección principal */
+    .lexia-section {
+      background: linear-gradient(180deg, #0B3D5C 0%, #0A3349 40%, #0B3D5C 100%);
+      color: white;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .lexia-inner {
+      max-width: 1280px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem;
+      width: 100%; flex: 1; display: flex; flex-direction: column;
+    }
+    .lexia-header { text-align: center; margin-bottom: 1.5rem; }
+    .lexia-header .kicker {
+      color: var(--accent-light); font-weight: 700; font-size: 0.82rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .lexia-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin: 0.4rem 0 0.5rem;
+    }
+    .lexia-header p {
+      opacity: 0.85; max-width: 44rem; margin: 0 auto; font-size: 0.95rem;
+    }
+    .lexia-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.25rem;
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 900px) { .lexia-layout { grid-template-columns: 1fr; } }
+    .lexia-chat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      display: flex; flex-direction: column;
+      min-height: 560px;
+      overflow: hidden;
+    }
+    .lexia-chat-top {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .lexia-chat-top img {
+      width: 42px; height: 42px; border-radius: 50%; background: white;
+    }
+    .lexia-messages {
+      flex: 1; overflow-y: auto; padding: 1.15rem;
+      display: flex; flex-direction: column; gap: 0.9rem;
+      max-height: 480px;
+    }
+    .msg {
+      max-width: 94%; padding: 0.85rem 1.05rem;
+      border-radius: 14px; font-size: 0.9rem; line-height: 1.5;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.assistant {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.assistant .sources {
+      margin-top: 0.7rem; padding-top: 0.7rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.78rem;
+    }
+    .msg.assistant .sources a {
+      color: var(--accent-light); font-weight: 600;
+      display: block; margin-top: 0.2rem; text-decoration: none;
+    }
+    .msg.assistant .sources a:hover { text-decoration: underline; }
+    .lexia-input-row {
+      display: flex; gap: 0.5rem; padding: 0.9rem 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.15);
+    }
+    .lexia-input-row input {
+      flex: 1; padding: 0.75rem 1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px; font: inherit; outline: none;
+      background: rgba(255,255,255,0.08); color: white;
+    }
+    .lexia-input-row input::placeholder { color: rgba(255,255,255,0.45); }
+    .lexia-input-row input:focus {
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(20,184,166,0.2);
+    }
+    .lexia-input-row button {
+      background: var(--accent); color: white; border: none;
+      border-radius: 12px; padding: 0 1.15rem; font-weight: 700; cursor: pointer;
+    }
+    .lexia-side {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 1.15rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .lexia-side h4 { font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .lexia-side a {
+      display: block; font-size: 0.8rem; color: rgba(255,255,255,0.85);
+      text-decoration: none; padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .lexia-side a:hover { color: var(--accent-light); }
+    .lexia-side .note {
+      font-size: 0.75rem; opacity: 0.7; margin-top: 0.75rem; line-height: 1.4;
+    }
+    .quick-prompts {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem;
+    }
+    .quick-prompts button {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      color: white; font-size: 0.75rem; padding: 0.35rem 0.7rem;
+      border-radius: 999px; cursor: pointer;
+    }
+    .quick-prompts button:hover { background: rgba(255,255,255,0.18); }
+
+    .calc-section { background: #EEF7F5; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .calc-box {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 1.5rem; box-shadow: 0 8px 24px rgba(11,61,92,0.05);
+    }
+    .calc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem; margin: 1.25rem 0;
+    }
+    .calc-grid label {
+      display: flex; flex-direction: column; gap: 0.35rem;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    .calc-grid input, .calc-grid select {
+      padding: 0.65rem 0.8rem; border: 1px solid var(--line);
+      border-radius: 10px; font: inherit; outline: none;
+    }
+    .calc-grid input:focus, .calc-grid select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
+    }
+    .calc-results {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin-top: 1rem;
+    }
+    @media (max-width: 700px) { .calc-results { grid-template-columns: 1fr; } }
+    .calc-result { border-radius: 12px; padding: 1rem; }
+    .calc-result.min { background: #F0F4F8; }
+    .calc-result.max { background: var(--ink); color: white; }
+    .calc-result.fund { background: #EEF7F5; border: 1px solid #B8D9D4; }
+    .calc-result .label { font-size: 0.78rem; opacity: 0.85; }
+    .calc-result .value { font-family: 'Fraunces', serif; font-size: 1.45rem; margin-top: 0.2rem; }
+    .calc-note {
+      margin-top: 1rem; font-size: 0.82rem; color: var(--muted);
+      padding: 0.85rem; background: #FFF8E8; border-radius: 10px; border: 1px solid #E8D9A8;
+    }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem;
+    }
+    .price-card {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 1.6rem; display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); position: relative;
+    }
+    .price-card.featured::before {
+      content: "Más elegido"; position: absolute; top: -11px; right: 1.1rem;
+      background: var(--accent); color: white; font-size: 0.68rem; font-weight: 700;
+      padding: 0.22rem 0.65rem; border-radius: 999px;
+    }
+    .price { font-family: 'Fraunces', serif; font-size: 1.85rem; margin: 0.4rem 0 0.2rem; }
+    .price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .price-card ul { list-style: none; margin: 1.1rem 0; flex: 1; }
+    .price-card li {
+      font-size: 0.88rem; margin-bottom: 0.4rem; padding-left: 1.15rem; position: relative;
+    }
+    .price-card li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    footer { background: var(--ink); color: white; padding: 2.75rem 1.5rem 1.75rem; }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 1.75rem;
+    }
+    @media (max-width: 800px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+    footer h4 { font-size: 0.88rem; margin-bottom: 0.65rem; opacity: 0.9; }
+    footer a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.84rem; display: block; margin-bottom: 0.3rem;
+    }
+    footer a:hover { color: white; }
+    .footer-bottom {
+      max-width: 1280px; margin: 1.75rem auto 0; padding-top: 1.1rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem;
+      font-size: 0.78rem; opacity: 0.7;
+    }
+
+    .typing { display: flex; gap: 4px; padding: 0.4rem 0; }
+    .typing span {
+      width: 7px; height: 7px; background: rgba(255,255,255,0.6);
+      border-radius: 50%; animation: bounce 1.2s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.15s; }
+    .typing span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="https://www.lexiapy.com" class="logo" target="_blank" rel="noopener">
+        <img src="/assets/lex_ia_mark.svg" alt="LEX IA PARAGUAY" width="46" height="46" />
+        <div class="logo-text">
+          <strong>LEX IA PARAGUAY</strong>
+          <span>www.lexiapy.com · Asistente Jurídico</span>
+        </div>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="#lexia">Chat Lexia</a>
+        <a href="#honorarios">Honorarios</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#protocolo">Protocolo</a>
+        <a href="#precios">Precios</a>
+        <a href="#fuentes">Fuentes</a>
+        <a href="#lexia" class="btn btn-accent" style="margin-left:0.4rem">Abrir Lexia</a>
+      </nav>
+      <button class="mobile-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-video" src="/assets/hero_sede.jpg" alt="Sede corporativa de LexIAParaguay" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        Asunción, Paraguay · <a href="https://www.lexiapy.com" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">www.lexiapy.com</a>
+      </div>
+      <h1>Tecnología justa<br />para el derecho<br /><span>paraguayo.</span></h1>
+      <p class="hero-lead">
+        LEX IA PARAGUAY amplifica 12 facultades del profesional legal.
+        Precisión, confidencialidad y control, con supervisión humana primero
+        y anclaje permanente a las fuentes oficiales del Estado.
+      </p>
+      <div class="hero-actions">
+        <a href="#lexia" class="btn btn-accent">Hablar con Lexia</a>
+        <a href="#honorarios" class="btn btn-outline">Calcular honorarios</a>
+        <a href="#modulos" class="btn btn-outline">Ver 12 módulos</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>12</strong><span>Módulos LEX IA</span></div>
+        <div class="stat"><strong>+3.000</strong><span>Fallos CSJ</span></div>
+        <div class="stat"><strong>3×</strong><span>Monitoreo / día</span></div>
+        <div class="stat"><strong>100%</strong><span>Fuentes oficiales</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT LEXIA PRINCIPAL -->
+  <section class="lexia-section" id="lexia">
+    <div class="lexia-inner">
+      <div class="lexia-header">
+        <div class="kicker">Función principal · Inteligencia artificial</div>
+        <h2>Chat Lexia</h2>
+        <p>
+          Asistente de investigación jurídica de <strong>www.lexiapy.com</strong>.
+          Respuestas orientadas a la legislación y jurisprudencia paraguaya vigente,
+          con enlace obligatorio a BACN, CSJ y Poder Judicial para verificación.
+        </p>
+      </div>
+
+      <div class="lexia-layout">
+        <div class="lexia-chat">
+          <div class="lexia-chat-top">
+            <img src="/assets/lex_ia_mark.svg" alt="Lexia" />
+            <div>
+              <strong style="display:block;font-size:1.05rem">Lexia</strong>
+              <span style="font-size:0.78rem;opacity:0.8">LEX IA PARAGUAY · Investigación con fuentes oficiales</span>
+            </div>
+          </div>
+          <div class="lexia-messages" id="chatMessages">
+            <div class="msg assistant">
+              Soy <strong>Lexia</strong>, el asistente de investigación de <strong>LEX IA PARAGUAY</strong> (<a href="https://www.lexiapy.com" target="_blank" rel="noopener" style="color:var(--accent-light)">www.lexiapy.com</a>).
+              <br /><br />
+              Puedo orientarte sobre honorarios (Ley N° 1376/88), liquidaciones laborales (Ley N° 213/93), juicios ejecutivos (CPC), jurisprudencia CSJ, contratos, compliance MTESS y privacidad (Ley N° 7593/2025).
+              <br /><br />
+              <em>Protocolo:</em> ninguna respuesta sustituye el criterio del abogado. Siempre verifica en el texto oficial publicado por BACN o CSJ.
+              <div class="sources">
+                <strong>Fuentes de investigación:</strong>
+                <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN — Leyes paraguayas ↗</a>
+                <a href="https://www.csj.gov.py/jurisprudencia/" target="_blank" rel="noopener">CSJ — Jurisprudencia ↗</a>
+                <a href="https://www.csj.gov.py/legislacion/" target="_blank" rel="noopener">CSJ — Legislación ↗</a>
+                <a href="https://www.pj.gov.py/" target="_blank" rel="noopener">Poder Judicial ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="lexia-input-row">
+            <input type="text" id="chatInput" placeholder="Ej: ¿Cómo se calculan los honorarios en primera instancia según la Ley 1376/88?" autocomplete="off" />
+            <button type="button" id="chatSend">Enviar</button>
+          </div>
+        </div>
+
+        <aside class="lexia-side">
+          <h4>Fuentes oficiales</h4>
+          <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN — Leyes paraguayas ↗</a>
+          <a href="https://www.pj.gov.py/" target="_blank" rel="noopener">Poder Judicial ↗</a>
+          <a href="https://www.csj.gov.py/gestion/" target="_blank" rel="noopener">CSJ — Gestión ↗</a>
+          <a href="https://www.csj.gov.py/portal" target="_blank" rel="noopener">CSJ — Portal ↗</a>
+          <a href="https://apps.csj.gov.py/login" target="_blank" rel="noopener">Apps CSJ — Login ↗</a>
+          <a href="https://apps.csj.gov.py/ingresos-judiciales" target="_blank" rel="noopener">Ingresos judiciales ↗</a>
+          <a href="https://www.csj.gov.py/jurisprudencia/" target="_blank" rel="noopener">CSJ — Jurisprudencia ↗</a>
+          <a href="https://www.csj.gov.py/legislacion/" target="_blank" rel="noopener">CSJ — Legislación ↗</a>
+
+          <div class="quick-prompts">
+            <button type="button" data-q="¿Cómo se calculan los honorarios en primera instancia según la Ley 1376/88?">Honorarios 1ª</button>
+            <button type="button" data-q="¿Qué incluye una liquidación laboral por despido sin causa?">Liquidación laboral</button>
+            <button type="button" data-q="¿Cuáles son las etapas del juicio ejecutivo en Paraguay?">Juicio ejecutivo</button>
+            <button type="button" data-q="¿Dónde consulto jurisprudencia de la CSJ?">Jurisprudencia CSJ</button>
+            <button type="button" data-q="¿Qué dice la Ley 7593/2025 sobre datos personales?">Privacidad</button>
+          </div>
+
+          <p class="note">
+            Lexia orienta con base en el marco normativo paraguayo.
+            La decisión y la firma son del profesional. Verifica siempre en BACN y CSJ.
+            · <a href="https://www.lexiapy.com" target="_blank" rel="noopener" style="color:var(--accent-light)">www.lexiapy.com</a>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="calc-section" id="honorarios">
+    <div class="section">
+      <div class="section-header">
+        <div class="kicker">LEX IA Honorarios · En vivo</div>
+        <h2>Calculadora de honorarios profesionales</h2>
+        <p>
+          Estimación orientativa según <strong>Ley N° 1376/88</strong> (mod. Ley N° 4590/12).
+          Verifica el texto oficial en BACN y el jornal mínimo vigente del MTESS.
+        </p>
+      </div>
+      <div class="calc-box">
+        <div class="calc-grid">
+          <label>
+            Monto del juicio (Gs.)
+            <input type="number" id="calcMonto" value="50000000" min="0" step="100000" />
+          </label>
+          <label>
+            Instancia
+            <select id="calcInstancia">
+              <option value="1a">1ª instancia (Art. 32)</option>
+              <option value="2a">2ª / 3ª instancia (Art. 33)</option>
+              <option value="ejecutivo">Ejecutivo con oposición (Art. 34)</option>
+              <option value="ejecucion">Ejecución de sentencia (Art. 34)</option>
+            </select>
+          </label>
+          <label>
+            Modalidad
+            <select id="calcModalidad">
+              <option value="porcentaje">Porcentaje sobre monto</option>
+              <option value="jornales">Jornales fijos (sin cuantía)</option>
+              <option value="mixta">Mixta (piso jornales + %)</option>
+            </select>
+          </label>
+        </div>
+        <div class="calc-results">
+          <div class="calc-result min">
+            <div class="label">Rango mínimo estimado</div>
+            <div class="value" id="resMin">—</div>
+          </div>
+          <div class="calc-result max">
+            <div class="label">Rango máximo estimado</div>
+            <div class="value" id="resMax">—</div>
+          </div>
+          <div class="calc-result fund">
+            <div class="label">Fundamento</div>
+            <div class="value" id="resFund" style="font-size:1rem">Ley 1376/88</div>
+          </div>
+        </div>
+        <div class="calc-note" id="calcNote">
+          Cálculo orientativo. El arancel real depende de la actuación tipificada, la cuantía, la instancia y el criterio del profesional.
+          Texto oficial: <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN — Leyes paraguayas</a>.
+          · <a href="https://www.lexiapy.com" target="_blank" rel="noopener">www.lexiapy.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 MÓDULOS -->
+  <section class="section" id="modulos">
+    <div class="section-header">
+      <div class="kicker">Ecosistema · www.lexiapy.com</div>
+      <h2>Los 12 módulos LEX IA</h2>
+      <p>Cada módulo lleva el nombre de la facultad que amplifica. Todos anclados a normativa paraguaya y fuentes oficiales.</p>
+    </div>
+    <div class="modules-grid">
+      <article class="module-card">
+        <div class="module-icon">⚖</div>
+        <div class="code">MÓDULO 01</div>
+        <h3>LEX IA Honorarios</h3>
+        <p>Calculadora de honorarios (Ley 1376/88), liquidaciones laborales y horas extras (Ley 213/93). PDF con citas y enlace compartible.</p>
+        <div class="legal">Fundamento: Ley N° 1376/88 · Ley N° 213/93 · <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">📖</div>
+        <div class="code">MÓDULO 02</div>
+        <h3>LEX IA Jurisprudencia</h3>
+        <p>Búsqueda semántica e híbrida sobre +3.000 Acuerdos y Sentencias. Chat Lexia con fuente trazable. Visor PDF del fallo original.</p>
+        <div class="legal">Fuente: <a href="https://www.csj.gov.py/jurisprudencia/" target="_blank" rel="noopener">CSJ Jurisprudencia</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">👁</div>
+        <div class="code">MÓDULO 03</div>
+        <h3>LEX IA Vigilancia</h3>
+        <p>Monitoreo de expedientes CSJ (7:01, 9:30, 13:01). Detección de actuaciones, descarga de providencias, alertas WhatsApp/email. Credenciales AES-256.</p>
+        <div class="legal">Portales: <a href="https://www.csj.gov.py/portal" target="_blank" rel="noopener">CSJ Portal</a> · <a href="https://apps.csj.gov.py/login" target="_blank" rel="noopener">Apps CSJ</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">📝</div>
+        <div class="code">MÓDULO 04</div>
+        <h3>LEX IA Contratos</h3>
+        <p>Wizards laborales (7 pasos) y de servicios (5 pasos). 92 cláusulas. Generación DOCX/PDF. Validación conforme a Código del Trabajo y Código Civil.</p>
+        <div class="legal">Fundamento: Ley N° 213/93 · Ley N° 6380/19 · <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">⚡</div>
+        <div class="code">MÓDULO 05</div>
+        <h3>LEX IA Ejecutivos</h3>
+        <p>Guía del juicio ejecutivo: título, excepciones (Art. 448), embargo (Art. 451), sentencia de remate, liquidación e intereses (Arts. 459–466 CPC).</p>
+        <div class="legal">Fundamento: Código Procesal Civil · <a href="https://www.csj.gov.py/legislacion/" target="_blank" rel="noopener">CSJ Legislación</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">✔</div>
+        <div class="code">MÓDULO 06</div>
+        <h3>LEX IA Compliance</h3>
+        <p>Auditorías laborales alineadas a protocolos MTESS. Checklists, clasificación de documentos y calculadora de multas (Decreto N° 1989/24).</p>
+        <div class="legal">Fundamento: Dec. 1989/24 · normativa MTESS · <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">👷</div>
+        <div class="code">MÓDULO 07</div>
+        <h3>LEX IA Litigios Laborales</h3>
+        <p>Gestión de reclamos laborales con base en Código del Trabajo: despidos, preaviso, indemnizaciones, prueba y estrategia procesal.</p>
+        <div class="legal">Fundamento: Ley N° 213/93 · <a href="https://www.csj.gov.py/jurisprudencia/" target="_blank" rel="noopener">CSJ Jurisprudencia</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">📊</div>
+        <div class="code">MÓDULO 08</div>
+        <h3>LEX IA Predicción</h3>
+        <p>Análisis orientativo de probabilidad de resultado a partir de jurisprudencia similar y criterios reiterados de tribunales paraguayos.</p>
+        <div class="legal">Fuente: <a href="https://www.csj.gov.py/jurisprudencia/" target="_blank" rel="noopener">CSJ Jurisprudencia</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">🗂</div>
+        <div class="code">MÓDULO 09</div>
+        <h3>LEX IA Gestión</h3>
+        <p>CRM legal del estudio: clientes, expedientes, roles y espacio de trabajo compartido. Compatible con el monitoreo de Vigilancia.</p>
+        <div class="legal">Integración: <a href="https://www.csj.gov.py/gestion/" target="_blank" rel="noopener">CSJ Gestión</a> · <a href="https://apps.csj.gov.py/ingresos-judiciales" target="_blank" rel="noopener">Ingresos</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">📄</div>
+        <div class="code">MÓDULO 10</div>
+        <h3>LEX IA Escritos</h3>
+        <p>Generación asistida de demandas, contestaciones, recursos y escritos. Borradores con fundamento normativo para revisión humana obligatoria.</p>
+        <div class="legal">Fundamento: CPC · CT · <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">🔍</div>
+        <div class="code">MÓDULO 11</div>
+        <h3>LEX IA Revisión</h3>
+        <p>E-Discovery: búsqueda y clasificación masiva de documentos del expediente o del estudio. Relevancia y filtros por materia.</p>
+        <div class="legal">Uso interno del estudio · Protocolo LEX IA · <a href="https://www.lexiapy.com" target="_blank" rel="noopener">www.lexiapy.com</a></div>
+      </article>
+      <article class="module-card">
+        <div class="module-icon">🔒</div>
+        <div class="code">MÓDULO 12</div>
+        <h3>LEX IA Privacidad</h3>
+        <p>Anonimización local de textos conforme a la Ley N° 7593/2025 de Protección de Datos Personales. Datos del cliente nunca para entrenar modelos.</p>
+        <div class="legal">Fundamento: Ley N° 7593/2025 · <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="protocolo">
+    <div class="protocol">
+      <div>
+        <h3>Protocolo LEX IA</h3>
+        <ul>
+          <li>Supervisión humana primero: ninguna salida se presenta como fallo o consejo sin revisión del profesional.</li>
+          <li>Fuentes verificables: cada orientación muestra base legal y enlace a BACN, CSJ o Poder Judicial.</li>
+          <li>Datos del cliente nunca se usan para entrenar modelos.</li>
+          <li>Aislamiento por tenant y cifrado en tránsito y en reposo.</li>
+          <li>Ley N° 7593/2025 — Protección de Datos Personales.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Normativa de referencia</h3>
+        <ul>
+          <li>Constitución Nacional</li>
+          <li>Ley N° 1376/88 y mod. 4590/12 (Honorarios)</li>
+          <li>Ley N° 213/93 — Código del Trabajo</li>
+          <li>Código Procesal Civil (Arts. 439–466 y ss.)</li>
+          <li>Ley N° 6380/19 — Código Civil</li>
+          <li>Ley N° 7593/2025 — Datos personales</li>
+          <li>Dec. 1989/24 · Res. MTESS (jornal mínimo)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="precios">
+    <div class="section-header">
+      <div class="kicker">Precios · www.lexiapy.com</div>
+      <h2>Planes en guaraníes, IVA incluido</h2>
+      <p>Acceso por facultad. También existe el acceso Miembro Fundador a los 12 módulos.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>LEX IA Honorarios Pro</h3>
+        <div class="price">Gs. 99.000 <span>/ mes</span></div>
+        <p style="font-size:0.85rem;color:var(--muted)">IVA incluido</p>
+        <ul>
+          <li>Calculadora judicial completa</li>
+          <li>PDF con citas legales</li>
+          <li>Liquidación y horas extras</li>
+          <li>Historial de cálculos</li>
+        </ul>
+        <a href="#honorarios" class="btn btn-ink" style="justify-content:center;text-align:center">Calcular ahora</a>
+      </div>
+      <div class="price-card featured">
+        <h3>LEX IA Jurisprudencia</h3>
+        <div class="price">Gs. 99.000 <span>/ mes</span></div>
+        <p style="font-size:0.85rem;color:var(--muted)">IVA incluido · Sin contrato anual</p>
+        <ul>
+          <li>Búsqueda semántica e híbrida</li>
+          <li>Chat Lexia con fuente trazable</li>
+          <li>Visor PDF de fallos</li>
+          <li>Filtros por sala, año y magistrado</li>
+        </ul>
+        <a href="#lexia" class="btn btn-accent" style="justify-content:center;text-align:center">Abrir Lexia</a>
+      </div>
+      <div class="price-card" style="background:var(--ink);color:white;border-color:var(--ink)">
+        <h3>Miembro Fundador</h3>
+        <div class="price">Gs. 1.290.000</div>
+        <p style="font-size:0.85rem;opacity:0.8">Pago único · Acceso vitalicio · IVA incluido</p>
+        <ul>
+          <li>Acceso a los 12 módulos LEX IA</li>
+          <li>Vigilancia con prueba extendida</li>
+          <li>Actualizaciones de legislación</li>
+          <li>Soporte prioritario</li>
+        </ul>
+        <a href="https://www.lexiapy.com" target="_blank" rel="noopener" class="btn btn-accent" style="justify-content:center;text-align:center">www.lexiapy.com</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fuentes" style="padding-top:1.5rem">
+    <div class="section-header">
+      <div class="kicker">Verificación obligatoria</div>
+      <h2>Fuentes oficiales del Estado paraguayo</h2>
+      <p>LEX IA PARAGUAY orienta y resume. La fuente oficial manda. Abre siempre en pestaña nueva.</p>
+    </div>
+    <div class="modules-grid">
+      <a class="module-card" href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div class="module-icon">📜</div>
+        <h3>BACN — Leyes</h3>
+        <p>Base oficial de leyes paraguayas. Texto vigente de la normativa.</p>
+        <div class="legal" style="color:var(--accent);font-weight:700">Abrir fuente ↗</div>
+      </a>
+      <a class="module-card" href="https://www.csj.gov.py/jurisprudencia/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div class="module-icon">⚖</div>
+        <h3>CSJ Jurisprudencia</h3>
+        <p>Acuerdos y Sentencias. Consulta de fallos desde 1995.</p>
+        <div class="legal" style="color:var(--accent);font-weight:700">Abrir fuente ↗</div>
+      </a>
+      <a class="module-card" href="https://www.pj.gov.py/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div class="module-icon">🏛</div>
+        <h3>Poder Judicial</h3>
+        <p>Portal institucional del Poder Judicial de la República.</p>
+        <div class="legal" style="color:var(--accent);font-weight:700">Abrir fuente ↗</div>
+      </a>
+      <a class="module-card" href="https://www.csj.gov.py/legislacion/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div class="module-icon">📋</div>
+        <h3>CSJ Legislación</h3>
+        <p>Normativa y acordadas de la Corte Suprema de Justicia.</p>
+        <div class="legal" style="color:var(--accent);font-weight:700">Abrir fuente ↗</div>
+      </a>
+      <a class="module-card" href="https://www.csj.gov.py/portal" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div class="module-icon">🔗</div>
+        <h3>CSJ Portal</h3>
+        <p>Acceso a servicios y trámites de la Corte Suprema.</p>
+        <div class="legal" style="color:var(--accent);font-weight:700">Abrir fuente ↗</div>
+      </a>
+      <a class="module-card" href="https://apps.csj.gov.py/ingresos-judiciales" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div class="module-icon">📥</div>
+        <h3>Ingresos judiciales</h3>
+        <p>Aplicación de ingresos de expedientes y actuaciones.</p>
+        <div class="legal" style="color:var(--accent);font-weight:700">Abrir fuente ↗</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4 style="font-family:'Fraunces',serif;font-size:1.25rem">LEX IA PARAGUAY</h4>
+        <p style="font-size:0.85rem;opacity:0.8;margin:0.45rem 0 0.9rem">
+          Tecnología justa para el derecho paraguayo.<br />Asunción, Paraguay.
+        </p>
+        <a href="https://www.lexiapy.com" target="_blank" rel="noopener">www.lexiapy.com</a>
+        <a href="https://docs.lexiapy.com" target="_blank" rel="noopener">docs.lexiapy.com</a>
+        <a href="https://honorarios.lexiapy.com" target="_blank" rel="noopener">honorarios.lexiapy.com</a>
+        <a href="https://vigilancia.lexiapy.com" target="_blank" rel="noopener">vigilancia.lexiapy.com</a>
+      </div>
+      <div>
+        <h4>Módulos 01–06</h4>
+        <a href="#modulos">LEX IA Honorarios</a>
+        <a href="#modulos">LEX IA Jurisprudencia</a>
+        <a href="#modulos">LEX IA Vigilancia</a>
+        <a href="#modulos">LEX IA Contratos</a>
+        <a href="#modulos">LEX IA Ejecutivos</a>
+        <a href="#modulos">LEX IA Compliance</a>
+      </div>
+      <div>
+        <h4>Módulos 07–12</h4>
+        <a href="#modulos">LEX IA Litigios Laborales</a>
+        <a href="#modulos">LEX IA Predicción</a>
+        <a href="#modulos">LEX IA Gestión</a>
+        <a href="#modulos">LEX IA Escritos</a>
+        <a href="#modulos">LEX IA Revisión</a>
+        <a href="#modulos">LEX IA Privacidad</a>
+      </div>
+      <div>
+        <h4>Fuentes oficiales</h4>
+        <a href="https://www.bacn.gov.py/leyes-paraguayas" target="_blank" rel="noopener">BACN</a>
+        <a href="https://www.csj.gov.py/jurisprudencia/" target="_blank" rel="noopener">CSJ Jurisprudencia</a>
+        <a href="https://www.pj.gov.py/" target="_blank" rel="noopener">Poder Judicial</a>
+        <a href="https://www.csj.gov.py/legislacion/" target="_blank" rel="noopener">CSJ Legislación</a>
+        <a href="https://www.csj.gov.py/portal" target="_blank" rel="noopener">CSJ Portal</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© LEX IA PARAGUAY · <a href="https://www.lexiapy.com" style="color:inherit" target="_blank" rel="noopener">www.lexiapy.com</a> — Supervisión humana primero.</span>
+      <span>Ley N° 7593/2025 · Ley N° 1376/88 · Ley N° 213/93 · Ley N° 6380/19</span>
+    </div>
+  </footer>
+
+  <script>
+    const OFFICIAL = {
+      bacn: { name: "BACN — Leyes paraguayas", url: "https://www.bacn.gov.py/leyes-paraguayas" },
+      pj: { name: "Poder Judicial", url: "https://www.pj.gov.py/" },
+      csjGestion: { name: "CSJ Gestión", url: "https://www.csj.gov.py/gestion/" },
+      csjPortal: { name: "CSJ Portal", url: "https://www.csj.gov.py/portal" },
+      appsLogin: { name: "Apps CSJ — Login", url: "https://apps.csj.gov.py/login" },
+      ingresos: { name: "Ingresos judiciales", url: "https://apps.csj.gov.py/ingresos-judiciales" },
+      jurisprudencia: { name: "CSJ Jurisprudencia", url: "https://www.csj.gov.py/jurisprudencia/" },
+      legislacion: { name: "CSJ Legislación", url: "https://www.csj.gov.py/legislacion/" }
+    };
+
+    function sourcesHTML(keys) {
+      const uniq = [...new Set(keys)];
+      return `<div class="sources"><strong>Verificar en fuente oficial (Paraguay):</strong>` +
+        uniq.map(k => `<a href="${OFFICIAL[k].url}" target="_blank" rel="noopener">${OFFICIAL[k].name} ↗</a>`).join("") +
+        `<br /><span style="opacity:0.85">LEX IA PARAGUAY · <a href="https://www.lexiapy.com" target="_blank" rel="noopener">www.lexiapy.com</a></span></div>`;
+    }
+
+    const KNOWLEDGE = [
+      {
+        keywords: ["honorario", "honorarios", "1376", "arancel", "cotiz", "primera instancia", "segunda instancia", "porcentaje", "jornal"],
+        answer: `<strong>Honorarios profesionales — Ley N° 1376/88</strong> (modificada por Ley N° 4590/12)
+
+El arancel paraguayo contempla, entre otras, estas reglas:
+
+• <strong>Primera instancia (Art. 32)</strong>: porcentaje sobre el monto del juicio (habitualmente entre 5% y 20%, según materia, cuantía y complejidad).
+• <strong>Segunda y tercera instancia (Art. 33)</strong>: entre el 25% y el 35% de lo que correspondió en primera.
+• Actuaciones <strong>sin cuantía</strong>: jornales fijos (Arts. 44 y siguientes).
+• <strong>Juicio ejecutivo con oposición (Art. 34)</strong>: reducción a 1/3, con mínimos legales.
+• <strong>Ejecución de sentencia (Art. 34)</strong>: reducción a 1/3, mínimo 5% en los casos previstos.
+
+El valor del <strong>jornal mínimo</strong> se fija por Resolución del MTESS. El cálculo exacto depende de la actuación tipificada.
+
+Usa la calculadora de esta misma página para una estimación orientativa, y coteja siempre el texto oficial en BACN.`,
+        sources: ["bacn", "legislacion"]
+      },
+      {
+        keywords: ["liquidacion", "liquidación", "despido", "renuncia", "preaviso", "aguinaldo", "vacaciones", "213", "laboral", "indemnizacion", "indemnización", "horas extras"],
+        answer: `<strong>Liquidación laboral — Código del Trabajo (Ley N° 213/93)</strong>
+
+Rubros habituales al finalizar la relación laboral:
+
+• <strong>Preaviso</strong> o su indemnización sustitutiva (según causa y antigüedad).
+• <strong>Vacaciones proporcionales</strong>.
+• <strong>Aguinaldo proporcional</strong>.
+• <strong>Indemnización por despido</strong> cuando corresponde (despido sin causa justificada, etc.).
+
+El motivo de egreso determina qué rubros aplican. Cada concepto tiene su artículo en el Código del Trabajo.
+
+<strong>Horas extras</strong>: se calculan con los recargos diurnos/nocturnos previstos en la ley, sobre el salario base.
+
+No incluyas nombres, cédulas ni datos identificatorios en consultas públicas. Verifica el texto vigente en BACN.`,
+        sources: ["bacn", "legislacion", "jurisprudencia"]
+      },
+      {
+        keywords: ["ejecutivo", "embargo", "juicio ejecutivo", "pagaré", "titulo", "título ejecutivo", "remate", "oposicion", "oposición"],
+        answer: `<strong>Juicio ejecutivo — Código Procesal Civil (Paraguay)</strong>
+
+Trámite principal (Arts. 439 a 466 y concordantes):
+
+1. Demanda fundada en <strong>título ejecutivo</strong>.
+2. <strong>Excepciones admisibles (Art. 448)</strong>: incompetencia, falta de personería, falsedad o inhabilidad de título, prescripción, pago, compensación, quita, espera, remisión, cosa juzgada, entre otras previstas.
+3. <strong>Embargo ejecutivo (Art. 451)</strong> y seguimiento del estado registral.
+4. <strong>Sentencia de remate (Art. 453)</strong>.
+5. <strong>Liquidación y pago (Arts. 459–466)</strong>: capital, intereses, costas y distribución.
+
+Los plazos son estrictos. El estado del expediente se consulta en los sistemas de la CSJ (portal y aplicaciones de ingresos).`,
+        sources: ["legislacion", "csjPortal", "jurisprudencia", "ingresos"]
+      },
+      {
+        keywords: ["jurisprudencia", "fallo", "acuerdo", "sentencia", "a. y s.", "criterio", "tribunal", "sala"],
+        answer: `<strong>Jurisprudencia — Corte Suprema de Justicia</strong>
+
+La consulta oficial de Acuerdos y Sentencias se realiza en el portal de <strong>CSJ Jurisprudencia</strong> (desde 1995 en adelante).
+
+Buenas prácticas:
+• Buscar por número de A. y S., año y tribunal cuando ya se tiene la cita.
+• Preferir el <strong>texto completo del fallo</strong> antes que resúmenes.
+• Distinguir el <em>criterio del Tribunal</em> de los meros argumentos de las partes.
+• Si no hay fuente verificable, no afirmar un criterio.
+
+LEX IA Jurisprudencia y Chat Lexia priorizan “no encontré jurisprudencia sobre este punto” antes que inventar un fallo. Siempre coteja en el portal oficial.`,
+        sources: ["jurisprudencia", "csjPortal"]
+      },
+      {
+        keywords: ["vigilancia", "expediente", "actuacion", "actuación", "monitoreo", "alerta", "providencia"],
+        answer: `<strong>Seguimiento de expedientes — CSJ</strong>
+
+El estado procesal se consulta en:
+• Portal CSJ
+• Aplicaciones de la CSJ (login e ingresos judiciales)
+• Gestión de expedientes
+
+<strong>LEX IA Vigilancia</strong> (producto de www.lexiapy.com) automatiza el monitoreo periódico (p. ej. 7:01, 9:30 y 13:01 hora Paraguay), detecta nuevas actuaciones, descarga providencias y envía alertas. Las credenciales del usuario se cifran (AES-256) y la contraseña no debe quedar en logs.
+
+Cualquier automatización debe respetar los términos de uso de los sistemas judiciales y la privacidad de las partes.`,
+        sources: ["csjPortal", "csjGestion", "appsLogin", "ingresos"]
+      },
+      {
+        keywords: ["contrato", "contratos", "clausula", "cláusula", "indefinido", "plazo fijo", "obra determinada", "servicios"],
+        answer: `<strong>Contratos — marco paraguayo</strong>
+
+• <strong>Laborales</strong> (Código del Trabajo, Ley N° 213/93): indefinido, a plazo fijo, por obra determinada. Jornada, remuneración y causales de terminación están regulados.
+• <strong>Servicios / civiles</strong> (Código Civil, Ley N° 6380/19): servicios profesionales, consultoría, obra, etc.
+
+<strong>LEX IA Contratos</strong> ofrece wizards y biblioteca de cláusulas con validación orientativa. Un contrato que contraviene normas laborales imperativas puede ser nulo o generar reclamos. Revisa siempre el texto legal vigente en BACN.`,
+        sources: ["bacn", "legislacion"]
+      },
+      {
+        keywords: ["privacidad", "datos", "anonimiz", "7593", "proteccion", "protección de datos", "confidencial"],
+        answer: `<strong>Protección de datos — Ley N° 7593/2025</strong>
+
+La Ley N° 7593/2025 establece reglas sobre tratamiento, consentimiento, seguridad y derechos de las personas sobre sus datos personales.
+
+En herramientas legales (Protocolo LEX IA):
+• Los datos del cliente <strong>no se usan para entrenar modelos</strong>.
+• La anonimización local reduce riesgos antes de enviar textos a sistemas externos.
+• La re-identificación controlada debe quedar dentro del estudio y con autorización.
+
+Consulta el texto oficial de la ley en BACN.`,
+        sources: ["bacn", "legislacion"]
+      },
+      {
+        keywords: ["multa", "mtess", "compliance", "auditoria", "auditoría", "1989"],
+        answer: `<strong>Compliance laboral y multas MTESS</strong>
+
+Las infracciones y multas del Ministerio de Trabajo, Empleo y Seguridad Social se rigen por normativa específica, incluyendo el <strong>Decreto N° 1989/24</strong> y protocolos de fiscalización.
+
+<strong>LEX IA Compliance</strong> apoya auditorías con checklists, clasificación de documentos y estimaciones orientativas de multas. La fuente primaria es la normativa publicada (BACN) y las resoluciones del MTESS.`,
+        sources: ["bacn", "legislacion"]
+      },
+      {
+        keywords: ["escrito", "demanda", "contestacion", "contestación", "recurso", "petitorio"],
+        answer: `<strong>Escritos judiciales</strong>
+
+La estructura típica de una demanda o contestación en Paraguay incluye hechos, derecho (fundamento legal y, cuando corresponde, jurisprudencia) y petitorio, conforme al Código Procesal Civil y a la materia.
+
+<strong>LEX IA Escritos</strong> genera borradores para <strong>revisión humana obligatoria</strong>. Nunca presentes un escrito generado por IA sin control del abogado. Cita siempre normas y fallos verificables en BACN y CSJ Jurisprudencia.`,
+        sources: ["legislacion", "jurisprudencia", "bacn"]
+      },
+      {
+        keywords: ["lexia", "que eres", "quién eres", "quien eres", "que haces", "qué haces", "lex ia"],
+        answer: `Soy <strong>Lexia</strong>, el asistente de investigación jurídica de <strong>LEX IA PARAGUAY</strong> (<a href="https://www.lexiapy.com" target="_blank" rel="noopener" style="color:var(--accent-light)">www.lexiapy.com</a>).
+
+Mi función es orientarte sobre el marco normativo paraguayo (honorarios, laboral, ejecutivo, jurisprudencia, contratos, privacidad, etc.) y señalarte siempre las fuentes oficiales para que verifiques:
+
+• BACN — leyes paraguayas
+• CSJ — jurisprudencia y legislación
+• Poder Judicial y aplicaciones de la CSJ
+
+No sustituyo al abogado. La supervisión humana es el primer principio del Protocolo LEX IA.`,
+        sources: ["bacn", "jurisprudencia", "csjPortal", "pj"]
+      }
+    ];
+
+    function normalize(s) {
+      return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function findAnswer(text) {
+      const q = normalize(text);
+      let best = null, bestScore = 0;
+      for (const item of KNOWLEDGE) {
+        let score = 0;
+        for (const kw of item.keywords) {
+          if (q.includes(normalize(kw))) score += 1;
+        }
+        if (score > bestScore) { bestScore = score; best = item; }
+      }
+      if (best && bestScore > 0) return best;
+
+      return {
+        answer: `Gracias por la consulta. Para una orientación más precisa necesito un poco más de contexto (materia, instancia, pretensión o, si ya lo tienes, el número de Acuerdo y Sentencia).
+
+Mientras tanto, te recomiendo verificar directamente en las fuentes oficiales del Estado paraguayo:
+• <strong>BACN</strong> — texto de las leyes
+• <strong>CSJ Jurisprudencia</strong> — fallos
+• <strong>Portal CSJ / Apps</strong> — expedientes e ingresos
+
+Si detallas el tema (sin datos identificatorios de personas), puedo señalar el marco normativo aplicable y los artículos a revisar.`,
+        sources: ["bacn", "jurisprudencia", "csjPortal", "legislacion"]
+      };
+    }
+
+    const messagesEl = document.getElementById("chatMessages");
+    const inputEl = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("chatSend");
+
+    function addMessage(role, html) {
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.innerHTML = html;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function showTyping() {
+      const div = document.createElement("div");
+      div.className = "msg assistant";
+      div.id = "typingIndicator";
+      div.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function hideTyping() {
+      const t = document.getElementById("typingIndicator");
+      if (t) t.remove();
+    }
+
+    function handleSend(preset) {
+      const text = (preset || inputEl.value).trim();
+      if (!text) return;
+      inputEl.value = "";
+      addMessage("user", text.replace(/</g, "&lt;"));
+      showTyping();
+      setTimeout(() => {
+        hideTyping();
+        const result = findAnswer(text);
+        addMessage("assistant", result.answer + sourcesHTML(result.sources));
+      }, 650 + Math.random() * 500);
+    }
+
+    sendBtn.addEventListener("click", () => handleSend());
+    inputEl.addEventListener("keydown", (e) => { if (e.key === "Enter") handleSend(); });
+    document.querySelectorAll(".quick-prompts button").forEach(btn => {
+      btn.addEventListener("click", () => handleSend(btn.getAttribute("data-q")));
+    });
+
+    function formatGs(n) {
+      return "Gs. " + Math.round(n).toLocaleString("es-PY");
+    }
+
+    function calcular() {
+      const monto = Number(document.getElementById("calcMonto").value) || 0;
+      const inst = document.getElementById("calcInstancia").value;
+      const mod = document.getElementById("calcModalidad").value;
+
+      let minPct = 0.05, maxPct = 0.20;
+      let fund = "Art. 32 Ley 1376/88 — 1ª instancia";
+
+      if (inst === "2a") {
+        minPct = 0.05 * 0.25;
+        maxPct = 0.20 * 0.35;
+        fund = "Art. 33 Ley 1376/88 — 2ª/3ª instancia";
+      } else if (inst === "ejecutivo") {
+        minPct = 0.05 * 0.33;
+        maxPct = 0.20 * 0.33;
+        fund = "Art. 34 Ley 1376/88 — Ejecutivo con oposición (1/3)";
+      } else if (inst === "ejecucion") {
+        minPct = 0.05 * 0.33;
+        maxPct = 0.20 * 0.33;
+        fund = "Art. 34 Ley 1376/88 — Ejecución de sentencia (1/3)";
+      }
+
+      let min = monto * minPct;
+      let max = monto * maxPct;
+
+      if (mod === "jornales") {
+        const jornal = 117077;
+        min = jornal * 5;
+        max = jornal * 30;
+        fund = "Arts. 44 y ss. Ley 1376/88 — Jornales (sin cuantía)";
+      } else if (mod === "mixta") {
+        const jornal = 117077;
+        const piso = jornal * 8;
+        min = Math.max(monto * minPct, piso);
+        max = Math.max(monto * maxPct, piso * 1.5);
+        fund = "Modalidad mixta orientativa — Ley 1376/88";
+      }
+
+      document.getElementById("resMin").textContent = formatGs(min);
+      document.getElementById("resMax").textContent = formatGs(max);
+      document.getElementById("resFund").textContent = fund;
+    }
+
+    ["calcMonto", "calcInstancia", "calcModalidad"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcular);
+      document.getElementById(id).addEventListener("change", calcular);
+    });
+    calcular();
+
+    document.querySelectorAll("#mainNav a").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("mainNav").classList.remove("open"));
+    });
+  </script>
+</body>
+</html>
